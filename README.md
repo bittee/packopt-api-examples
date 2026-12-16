@@ -1,0 +1,80 @@
+# PackOpt API & Remote MCP Integration Starters (`curl`, Python, Node.js, MCP)
+
+Zero-dependency, copy-paste starters for the deterministic pure-Rust **[PackOpt](https://packopt.xyz)** 3D cartonization, 2027 carrier DIM-weight, 4×6 Zebra ZPL packing slip, GMA/EPAL Pallet Ti-Hi, and EU PPWR Art. 24 API & Remote MCP server (`~34 µs` p50 solve latency, `<50 MB` RAM).
+
+Every script in this repo runs directly against `https://packopt.xyz` with **no `pip install`, no `npm install`, and no login required** for smoke tests.
+
+> **OpenAPI 3.1 Spec:** https://packopt.xyz/openapi.json  
+> **Live 3D Browser Workbench:** https://packopt.xyz  
+> **Remote MCP Server (`8` tools):** https://github.com/bittee/packopt-mcp  
+> **Self-Hosted Rust OEM License (`$1,500`) / Full Buyout (`$2,500`):** https://packopt.xyz/acquire
+
+---
+
+## Included Starters
+
+| Starter | Command | Live Endpoints Called |
+|---|---|---|
+| **cURL / Bash** | `bash curl/quickstart.sh` | `POST /api/v1/pack`, `/api/v1/pack/zpl`, `/api/v1/compare-dim`, `/api/v1/pallet/tihi` |
+| **Python 3.9+ (stdlib)** | `python3 python/pack_and_zpl.py` | 3D multi-SKU cartonization, 4×6 203dpi Zebra ZPL slip, 3D embed URL, US GMA Pallet Ti-Hi |
+| **Node.js 20+ (native fetch)** | `node node/compare_dim_and_pack.mjs` | 2027 UPS 50-lb AHS-Dim cliff comparison + 3D `(x, y, z)` SKU placement coordinates |
+| **Remote MCP (JSON-RPC 2.0)** | `python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/bittee/packopt-api-examples.git
+cd packopt-api-examples
+
+bash curl/quickstart.sh
+python3 python/pack_and_zpl.py
+node node/compare_dim_and_pack.mjs
+python3 mcp/call_mcp.py
+```
+
+Optional authentication for higher quotas (`$0/mo` free key = 100 live solves/mo, `$79/mo` Pro = 10,000 solves/mo, `$199/mo` Fleet = 50,000 solves/mo):
+
+```bash
+export PACKOPT_API_KEY="YOUR_PACKOPT_API_KEY"
+```
+
+---
+
+## Verified Live Output
+
+### Python (`python3 python/pack_and_zpl.py`)
+
+```text
+[Pack] ORD-PY-2027: ['US-141008'] -> ['US-100809'] (solved in 104 us)
+[Pack] Net savings: $0.50 (4.5%) | EU PPWR compliant: False
+[Pack] 3D Embed URL: https://packopt.xyz/embed/box?scene=...
+[ZPL ] Generated 1 label(s) (19280 bytes, starts with '^XA')
+[TiHi] US GMA 48x40: Ti=10 x Hi=6 = 60 cartons (block_split_y)
+```
+
+### Node.js (`node node/compare_dim_and_pack.mjs`)
+
+```text
+2027 Carrier DIM & UPS 50-lb AHS-Dim Cliff (50x10x10 in, 14 lb, Zone 5):
+  USPS Ground Advantage    | billed=36 lb | $86.93
+  UPS Ground Commercial    | billed=50 lb | $134.28
+  FedEx Home Delivery      | billed=50 lb | $135.56
+
+Optimal Carton: US-100806 | Placements: 4 | Savings: $0.00 (0.0%)
+  SKU BOOK-HC      @ (2, 2, 2) mm [240x170x32]
+  SKU CANDLE-300G  @ (2, 2, 34) mm [92x92x108]
+  SKU CANDLE-300G  @ (94, 2, 34) mm [92x92x108]
+  SKU CANDLE-300G  @ (2, 94, 34) mm [92x92x108]
+```
+
+### Related Open-Source PackOpt Repositories
+
+- **PackOpt Remote MCP Server:** https://github.com/bittee/packopt-mcp
+- **Dec 21 UPS 50-lb AHS-Dimension Cliff Benchmark CLI:** https://github.com/bittee/ups-2027-50lb-ahs-cliff-benchmark
+- **EU PPWR Art. 24 `<=50%` Empty-Space Audit CLI:** https://github.com/bittee/eu-ppwr-art24-empty-space-audit
+
+## License
+
+MIT — see [LICENSE](LICENSE).
