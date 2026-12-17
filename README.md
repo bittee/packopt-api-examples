@@ -20,8 +20,10 @@ Every script in this repo runs directly against `https://packopt.xyz` with **no 
 | **Node.js 20+ (native fetch)** | `node node/compare_dim_and_pack.mjs` | 2027 UPS 50-lb AHS-Dim cliff comparison + 3D `(x, y, z)` SKU placement coordinates |
 | **Shopify CarrierService (Node 20+)** | `node shopify-carrier-service/server.mjs --selftest` | Real-time Shopify checkout `POST /shopify/rates` -> `POST /api/v1/pack` sorted carrier rates |
 | **WooCommerce Box Packer (Python 3.9+)** | `python3 woocommerce-box-packer/pack_woocommerce_order.py` | WooCommerce REST v3 order (cm/kg) -> 3D pack, EU PPWR Art. 24 check, 4×6 Zebra ZPL slip |
+| **3PL Big & Bulky + Amazon FBA Master Carton (Python 3.9+)** | `python3 fba-and-big-bulky/pack_3pl_custom_catalog.py` | Custom `36"–48"` oversized cartons (`45%` 3PL discount, split arbitrage) + FBA `<=25" / 50 lb` cases + 72" GMA Pallet Ti-Hi |
 | **n8n Workflow (Ready-to-Import JSON)** | Import `n8n/packopt-3d-cartonization-workflow.json` | Webhook -> `POST /api/v1/pack` -> EU PPWR `<=50%` void branch -> Webhook Response |
-| **Remote MCP (JSON-RPC 2.0)** | `python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
+| **Remote MCP (JSON-RPC 2.0)** | `python3 fba-and-big-bulky/pack_3pl_custom_catalog.py
+python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
 
 ---
 
@@ -36,6 +38,7 @@ python3 python/pack_and_zpl.py
 node node/compare_dim_and_pack.mjs
 node shopify-carrier-service/server.mjs --selftest
 python3 woocommerce-box-packer/pack_woocommerce_order.py
+python3 fba-and-big-bulky/pack_3pl_custom_catalog.py
 python3 mcp/call_mcp.py
 ```
 
@@ -89,6 +92,20 @@ Optimal Carton: US-100806 | Placements: 4 | Savings: $0.00 (0.0%)
 [WooCommerce] Order WC-48219 (EU): packed into ['EU-400300150'] in 79 us
 [WooCommerce] Cheapest carrier: DPD Classic EU = EUR 13.55 | EU PPWR Art. 24 compliant: False
 [WooCommerce] Zebra 4x6 ZPL slip ready: 1 label(s), 19433 bytes
+```
+
+### 3PL Big & Bulky + Amazon FBA Master Carton (`python3 fba-and-big-bulky/pack_3pl_custom_catalog.py`)
+
+```text
+=== 1. Big & Bulky Custom Catalog (45% 3PL Carrier Discount) ===
+Order   : 3PL-BULKY-9042 (solved in 101 us)
+Cartons : ['3PL-BULKY-481414'] -> ['3PL-BULKY-281412', '3PL-BULKY-281412']
+Savings : $35.86 (26.9%) | Void cut: 0.1 L
+
+=== 2. Amazon FBA Master Carton (<=25" & <=50 lb) + 72" GMA Pallet Ti-Hi ===
+Inbound : FBA-INBOUND-4410 (solved in 962 us)
+Cases   : ['FBA-MC-221614', 'FBA-MC-221614']
+Pallet  : US GMA 48x40 (<=72", <=1500 lb) -> Ti=4 x Hi=4 = 16 cases/pallet (grid_l)
 ```
 
 ### Related Open-Source PackOpt Repositories
