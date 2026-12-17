@@ -1,6 +1,6 @@
 # PackOpt API & Remote MCP Integration Starters (`curl`, Python, Node.js, Shopify, WooCommerce, n8n, MCP)
 
-Zero-dependency, copy-paste starters for the deterministic pure-Rust **[PackOpt](https://packopt.xyz)** 3D cartonization, 2027 carrier DIM-weight, 4×6 Zebra ZPL packing slip, GMA/EPAL Pallet Ti-Hi, and EU PPWR Art. 24 API & Remote MCP server (`~34 µs` p50 solve latency, `<50 MB` RAM).
+Zero-dependency, copy-paste starters for the deterministic pure-Rust **[PackOpt](https://packopt.xyz)** 3D cartonization, 2027 carrier DIM-weight, 4×6 Zebra ZPL packing slip, GMA/EPAL Pallet Ti-Hi, and EU PPWR Art. 24 API & Remote MCP server (**1,297,288 real-SKU orders benchmarked (`972,681` 3D solves, `0` invariant failures, `375K–602K` real Olist orders/sec, `<40 MB` live RSS)**).
 
 Every script in this repo runs directly against `https://packopt.xyz` with **no `pip install`, no `npm install`, and no login required** for smoke tests.
 
@@ -22,8 +22,8 @@ Every script in this repo runs directly against `https://packopt.xyz` with **no 
 | **WooCommerce Box Packer (Python 3.9+)** | `python3 woocommerce-box-packer/pack_woocommerce_order.py` | WooCommerce REST v3 order (cm/kg) -> 3D pack, EU PPWR Art. 24 check, 4×6 Zebra ZPL slip |
 | **3PL Big & Bulky + Amazon FBA Master Carton (Python 3.9+)** | `python3 fba-and-big-bulky/pack_3pl_custom_catalog.py` | Custom `36"–48"` oversized cartons (`45%` 3PL discount, split arbitrage) + FBA `<=25" / 50 lb` cases + 72" GMA Pallet Ti-Hi |
 | **n8n Workflow (Ready-to-Import JSON)** | Import `n8n/packopt-3d-cartonization-workflow.json` | Webhook -> `POST /api/v1/pack` -> EU PPWR `<=50%` void branch -> Webhook Response |
-| **Remote MCP (JSON-RPC 2.0)** | `python3 fba-and-big-bulky/pack_3pl_custom_catalog.py
-python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
+| **Pre-Label Multi-Carrier Middleware (Python & Node.js)** | `python3 pre-label-shipping-api/pre_label_middleware.py` · `node pre-label-shipping-api/pre_label_middleware.mjs` | Drop-in pre-label `parcels[]` builder for ClickPost/ShipEngine/EasyPost/WMS (`31.5%` / `$16.05` US split savings in `302 µs` + EU PPWR `52 µs`) |
+| **Remote MCP (JSON-RPC 2.0)** | `python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
 
 ---
 
@@ -39,6 +39,8 @@ node node/compare_dim_and_pack.mjs
 node shopify-carrier-service/server.mjs --selftest
 python3 woocommerce-box-packer/pack_woocommerce_order.py
 python3 fba-and-big-bulky/pack_3pl_custom_catalog.py
+python3 pre-label-shipping-api/pre_label_middleware.py
+node pre-label-shipping-api/pre_label_middleware.mjs
 python3 mcp/call_mcp.py
 ```
 
