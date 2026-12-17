@@ -18,6 +18,8 @@ Every script in this repo runs directly against `https://packopt.xyz` with **no 
 | **cURL / Bash** | `bash curl/quickstart.sh` | `POST /api/v1/pack`, `/api/v1/pack/zpl`, `/api/v1/compare-dim`, `/api/v1/pallet/tihi` |
 | **Python 3.9+ (stdlib)** | `python3 python/pack_and_zpl.py` | 3D multi-SKU cartonization, 4×6 203dpi Zebra ZPL slip, 3D embed URL, US GMA Pallet Ti-Hi |
 | **Node.js 20+ (native fetch)** | `node node/compare_dim_and_pack.mjs` | 2027 UPS 50-lb AHS-Dim cliff comparison + 3D `(x, y, z)` SKU placement coordinates |
+| **Shopify CarrierService (Node 20+)** | `node shopify-carrier-service/server.mjs --selftest` | Real-time Shopify checkout `POST /shopify/rates` -> `POST /api/v1/pack` sorted carrier rates |
+| **WooCommerce Box Packer (Python 3.9+)** | `python3 woocommerce-box-packer/pack_woocommerce_order.py` | WooCommerce REST v3 order (cm/kg) -> 3D pack, EU PPWR Art. 24 check, 4×6 Zebra ZPL slip |
 | **Remote MCP (JSON-RPC 2.0)** | `python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
 
 ---
@@ -31,6 +33,8 @@ cd packopt-api-examples
 bash curl/quickstart.sh
 python3 python/pack_and_zpl.py
 node node/compare_dim_and_pack.mjs
+node shopify-carrier-service/server.mjs --selftest
+python3 woocommerce-box-packer/pack_woocommerce_order.py
 python3 mcp/call_mcp.py
 ```
 
@@ -67,6 +71,23 @@ Optimal Carton: US-100806 | Placements: 4 | Savings: $0.00 (0.0%)
   SKU CANDLE-300G  @ (2, 2, 34) mm [92x92x108]
   SKU CANDLE-300G  @ (94, 2, 34) mm [92x92x108]
   SKU CANDLE-300G  @ (2, 94, 34) mm [92x92x108]
+```
+
+### Shopify CarrierService (`node shopify-carrier-service/server.mjs --selftest`)
+
+```text
+[Shopify CarrierService] Packed [US-141212] in 193 us | 3 carrier rate(s):
+  USPS Ground Advantage    | USD $25.79 | 3D packed in 1 carton(s) [US-141212] in 193 us
+  UPS Ground Commercial    | USD $40.50 | 3D packed in 1 carton(s) [US-141212] in 193 us
+  FedEx Home Delivery      | USD $41.36 | 3D packed in 1 carton(s) [US-141212] in 193 us
+```
+
+### WooCommerce Box Packer (`python3 woocommerce-box-packer/pack_woocommerce_order.py`)
+
+```text
+[WooCommerce] Order WC-48219 (EU): packed into ['EU-400300150'] in 79 us
+[WooCommerce] Cheapest carrier: DPD Classic EU = EUR 13.55 | EU PPWR Art. 24 compliant: False
+[WooCommerce] Zebra 4x6 ZPL slip ready: 1 label(s), 19433 bytes
 ```
 
 ### Related Open-Source PackOpt Repositories
