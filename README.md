@@ -1,4 +1,4 @@
-# PackOpt API & Remote MCP Integration Starters (`curl`, Python, Node.js, MCP)
+# PackOpt API & Remote MCP Integration Starters (`curl`, Python, Node.js, Shopify, WooCommerce, n8n, MCP)
 
 Zero-dependency, copy-paste starters for the deterministic pure-Rust **[PackOpt](https://packopt.xyz)** 3D cartonization, 2027 carrier DIM-weight, 4×6 Zebra ZPL packing slip, GMA/EPAL Pallet Ti-Hi, and EU PPWR Art. 24 API & Remote MCP server (`~34 µs` p50 solve latency, `<50 MB` RAM).
 
@@ -20,6 +20,7 @@ Every script in this repo runs directly against `https://packopt.xyz` with **no 
 | **Node.js 20+ (native fetch)** | `node node/compare_dim_and_pack.mjs` | 2027 UPS 50-lb AHS-Dim cliff comparison + 3D `(x, y, z)` SKU placement coordinates |
 | **Shopify CarrierService (Node 20+)** | `node shopify-carrier-service/server.mjs --selftest` | Real-time Shopify checkout `POST /shopify/rates` -> `POST /api/v1/pack` sorted carrier rates |
 | **WooCommerce Box Packer (Python 3.9+)** | `python3 woocommerce-box-packer/pack_woocommerce_order.py` | WooCommerce REST v3 order (cm/kg) -> 3D pack, EU PPWR Art. 24 check, 4×6 Zebra ZPL slip |
+| **n8n Workflow (Ready-to-Import JSON)** | Import `n8n/packopt-3d-cartonization-workflow.json` | Webhook -> `POST /api/v1/pack` -> EU PPWR `<=50%` void branch -> Webhook Response |
 | **Remote MCP (JSON-RPC 2.0)** | `python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
 
 ---
