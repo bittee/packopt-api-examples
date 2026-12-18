@@ -1,0 +1,26 @@
+name: PackOpt Packaging Compliance Gate (EU PPWR + US 2027 AHS-Dim)
+
+on:
+  pull_request:
+    paths:
+      - "**/packaging*.csv"
+      - "**/cartons*.csv"
+      - "ci-packaging-gate/**"
+  workflow_dispatch:
+
+jobs:
+  packaging-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic EU PPWR Art. 24 + US 2027 AHS-Dim gate
+        run: |
+          python3 ci-packaging-gate/validate_packaging.py \
+            ci-packaging-gate/sample_catalog.csv \
+            --check-eu-ppwr \
+            --check-us-ahs \
+            --markdown \
+            --strict

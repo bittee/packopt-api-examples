@@ -23,6 +23,7 @@ Every script in this repo runs directly against `https://packopt.xyz` with **no 
 | **3PL Big & Bulky + Amazon FBA Master Carton (Python 3.9+)** | `python3 fba-and-big-bulky/pack_3pl_custom_catalog.py` | Custom `36"–48"` oversized cartons (`45%` 3PL discount, split arbitrage) + FBA `<=25" / 50 lb` cases + 72" GMA Pallet Ti-Hi |
 | **n8n Workflow (Ready-to-Import JSON)** | Import `n8n/packopt-3d-cartonization-workflow.json` | Webhook -> `POST /api/v1/pack` -> EU PPWR `<=50%` void branch -> Webhook Response |
 | **Pre-Label Multi-Carrier Middleware (Python & Node.js)** | `python3 pre-label-shipping-api/pre_label_middleware.py` · `node pre-label-shipping-api/pre_label_middleware.mjs` | Drop-in pre-label `parcels[]` builder for ClickPost/ShipEngine/EasyPost/WMS (`31.5%` / `$16.05` US split savings in `302 µs` + EU PPWR `52 µs`) |
+| **Unified CI Packaging Gate (GitHub Action + Python)** | `python3 ci-packaging-gate/validate_packaging.py ci-packaging-gate/sample_catalog.csv --live --markdown` | Offline exact-integer EU PPWR Art. 24 (`<=50%` void) + US 2027 50-lb AHS-Dim cliff gate + live carrier spread `$GITHUB_STEP_SUMMARY` table |
 | **Remote MCP (JSON-RPC 2.0)** | `python3 mcp/call_mcp.py` | `tools/list`, `compare_carrier_dim`, `audit_ppwr_compliance` on `POST https://packopt.xyz/mcp` |
 
 ---
@@ -41,6 +42,7 @@ python3 woocommerce-box-packer/pack_woocommerce_order.py
 python3 fba-and-big-bulky/pack_3pl_custom_catalog.py
 python3 pre-label-shipping-api/pre_label_middleware.py
 node pre-label-shipping-api/pre_label_middleware.mjs
+python3 ci-packaging-gate/validate_packaging.py ci-packaging-gate/sample_catalog.csv --live --markdown
 python3 mcp/call_mcp.py
 ```
 

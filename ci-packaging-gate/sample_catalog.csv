@@ -1,0 +1,7 @@
+sku,region,item_l_mm,item_w_mm,item_h_mm,qty,box_inner_l_mm,box_inner_w_mm,box_inner_h_mm,box_outer_l_mm,box_outer_w_mm,box_outer_h_mm,gross_weight_g
+EU-SERUM-4PK,eu,120,80,60,4,290,210,70,300,220,80,1450
+EU-CANDLE-OVERBOX,eu,90,90,100,1,300,220,150,310,230,160,620
+EU-BOOK-SET,eu,220,150,30,3,230,160,100,240,170,110,1380
+US-MUG-COMPACT,us,105,105,100,2,220,115,110,230,125,120,890
+US-GOLF-TUBE-49,us,1220,180,180,1,1235,195,195,1245,203,203,4082
+US-COFFEE-CUBIC,us,180,110,80,2,230,185,90,240,195,100,1020
