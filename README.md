@@ -1,6 +1,6 @@
-# PackOpt API & Remote MCP Integration Starters (`curl`, Python, Node.js, Shopify, WooCommerce, n8n, MCP)
+# PackOpt API & Remote MCP Integration Starters (`Docker`, `curl`, Python, Node.js, Shopify, WooCommerce, n8n, MCP)
 
-Zero-dependency, copy-paste starters for the deterministic pure-Rust **[PackOpt](https://packopt.xyz)** 3D cartonization, 2027 carrier DIM-weight, 4×6 Zebra ZPL packing slip, GMA/EPAL Pallet Ti-Hi, and EU PPWR Art. 24 API & Remote MCP server (**1,297,288 real-SKU orders benchmarked (`972,681` 3D solves, `0` invariant failures, `375K–602K` real Olist orders/sec, `<40 MB` live RSS)**).
+Zero-dependency, copy-paste starters for the deterministic pure-Rust **[PackOpt](https://packopt.xyz)** 3D cartonization, 2027 carrier DIM-weight, 4×6 Zebra ZPL packing slip, GMA/EPAL Pallet Ti-Hi, and EU PPWR Art. 24 API & Remote MCP server (**149/149 release tests · 1,297,288 real-SKU orders benchmarked (`972,681` 3D solves, `0` invariant failures, `375K–602K` real Olist orders/sec, `<40 MB` live RSS)**).
 
 Every script in this repo runs directly against `https://packopt.xyz` with **no `pip install`, no `npm install`, and no login required** for smoke tests.
 
@@ -15,6 +15,7 @@ Every script in this repo runs directly against `https://packopt.xyz` with **no 
 
 | Starter | Command | Live Endpoints Called |
 |---|---|---|
+| **1-Command Docker & CI Quickstart** | `cd docker-quickstart && docker compose up --build --abort-on-container-exit` | Live 3-case verification: Shopify USPS Cubic split (`$9.86 / 29.4%` saved), Dec 21 UPS DIM cliff (`$17.91 / 13.6%` saved), EU PPWR Art. 24 gate (`40.1%` void PASS) |
 | **cURL / Bash** | `bash curl/quickstart.sh` | `POST /api/v1/pack`, `/api/v1/pack/zpl`, `/api/v1/compare-dim`, `/api/v1/pallet/tihi` |
 | **Python 3.9+ (stdlib)** | `python3 python/pack_and_zpl.py` | 3D multi-SKU cartonization, 4×6 203dpi Zebra ZPL slip, 3D embed URL, US GMA Pallet Ti-Hi |
 | **Node.js 20+ (native fetch)** | `node node/compare_dim_and_pack.mjs` | 2027 UPS 50-lb AHS-Dim cliff comparison + 3D `(x, y, z)` SKU placement coordinates |

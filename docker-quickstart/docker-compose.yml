@@ -1,0 +1,6 @@
+services:
+  packopt-check:
+    build: .
+    environment:
+      PACKOPT_API_URL: ${PACKOPT_API_URL:-https://packopt.xyz/api/v1/pack}
+      PACKOPT_API_KEY: ${PACKOPT_API_KEY:-}
